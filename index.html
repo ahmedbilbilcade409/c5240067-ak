@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wildlife Quiz Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <h1 class="site-title">Wildlife Quiz Adventure</h1>
+    <p class="site-tagline">Answer questions to progress through your wild adventure!</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-nav">
+    <ul class="nav-list">
+      <li><a href="#" id="nav-home" class="nav-link active">Home</a></li>
+      <li><a href="#" id="nav-how-to-play" class="nav-link">How to Play</a></li>
+      <li><a href="#" id="nav-high-scores" class="nav-link">High Scores</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main content container -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Start screen: form to begin quiz -->
+      <section id="start-screen">
+        <h2>Choose Your Adventure</h2>
+        <form id="start-form" class="start-form" novalidate>
+          <div class="form-group">
+            <label for="player-name">Your Name <span class="required">*</span></label>
+            <input type="text" id="player-name" name="playerName" placeholder="Enter your name" minlength="2" maxlength="30" required>
+            <span id="name-error" class="error-msg hidden"></span>
+          </div>
+          <div class="form-group">
+            <label for="region">Region</label>
+            <select id="region" name="region">
+              <option value="jungle">Jungle</option>
+              <option value="desert">Desert</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <button type="submit" id="start-btn" class="btn">Start Adventure</button>
+        </form>
+      </section>
+
+      <!-- Quiz screen -->
+      <section id="quiz-screen" class="hidden">
+        <div class="quiz-header">
+          <span id="progress-text">Question 1 of 5</span>
+          <span id="lifelines">
+            <button type="button" id="hint-btn" class="lifeline-btn" title="Get a hint">Hint</button>
+            <button type="button" id="skip-btn" class="lifeline-btn" title="Skip this question">Skip</button>
+          </span>
+        </div>
+        <div id="progress-bar" class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <p id="hint-text" class="hint-text hidden"></p>
+        <h2 id="question-text"></h2>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback hidden"></p>
+        <button type="button" id="next-btn" class="btn hidden">Next</button>
+      </section>
+
+      <!-- Result screen -->
+      <section id="result-screen" class="hidden">
+        <h2>Adventure Complete!</h2>
+        <p id="score-text"></p>
+        <button type="button" id="play-again-btn" class="btn">Play Again</button>
+      </section>
+
+      <!-- How to Play section (hidden by default, shown via nav) -->
+      <section id="how-to-play-screen" class="hidden">
+        <h2>How to Play</h2>
+        <ol class="how-to-list">
+          <li>Enter your name and choose a <strong>Region</strong> (Jungle or Desert) and <strong>Difficulty</strong> (Easy, Medium, Hard).</li>
+          <li>Click <strong>Start Adventure</strong> to begin the quiz.</li>
+          <li>Answer each multiple-choice question by clicking one of the four options.</li>
+          <li>Use <strong>Hint</strong> (once per game) to see a clue, or <strong>Skip</strong> (once per game) to skip a question.</li>
+          <li>Click <strong>Next</strong> to go to the next question. Your score is saved when you finish!</li>
+        </ol>
+        <a href="#" id="back-from-how" class="nav-link">← Back to Home</a>
+      </section>
+
+      <!-- High Scores section (hidden by default, shown via nav) -->
+      <section id="high-scores-screen" class="hidden">
+        <h2>High Scores</h2>
+        <ul id="high-scores-list" class="high-scores-list"></ul>
+        <a href="#" id="back-from-scores" class="nav-link">← Back to Home</a>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; <span id="footer-year"></span> Wildlife Quiz Adventure. Educational project. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

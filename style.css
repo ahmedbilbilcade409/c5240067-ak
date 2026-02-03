@@ -1,0 +1,438 @@
+/* Reset and base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #4a7c59 100%);
+  min-height: 100vh;
+  color: #f5f5dc;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+.site-header {
+  text-align: center;
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.site-title {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+  color: #c9e4a0;
+}
+
+.site-tagline {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Navigation */
+.main-nav {
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 20px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav-list li {
+  display: inline-block;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 10px 18px;
+  color: #c9e4a0;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  background: rgba(201, 228, 160, 0.2);
+  border-color: #c9e4a0;
+}
+
+.nav-link.active {
+  background: #4a7c59;
+  color: #f5f5dc;
+  border-color: #4a7c59;
+}
+
+/* Main content - flexible layout */
+.main-content {
+  width: 100%;
+  max-width: 700px;
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 24px 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #c9e4a0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Start form */
+.start-form {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.required {
+  color: #f87171;
+}
+
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid #4a7c59;
+  border-radius: 8px;
+  background: #f5f5dc;
+  color: #1a472a;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #c9e4a0;
+}
+
+.form-group input.error {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.error-msg {
+  display: block;
+  color: #f87171;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 2px solid #4a7c59;
+  background: #f5f5dc;
+  color: #1a472a;
+}
+
+.btn {
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  background: #4a7c59;
+  color: #f5f5dc;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%;
+  max-width: 280px;
+  display: block;
+  margin: 20px auto 0;
+}
+
+.btn:hover {
+  background: #5d9a6e;
+}
+
+/* Quiz screen */
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#progress-text {
+  font-weight: bold;
+}
+
+.lifeline-btn {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  border: 2px solid #c9e4a0;
+  border-radius: 8px;
+  background: transparent;
+  color: #c9e4a0;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.lifeline-btn:hover:not(:disabled) {
+  background: #c9e4a0;
+  color: #1a472a;
+}
+
+.lifeline-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #c9e4a0;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.hint-text {
+  background: rgba(201, 228, 160, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+#question-text {
+  margin-bottom: 20px;
+  line-height: 1.5;
+  text-align: left;
+  font-size: 1.1rem;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answers button {
+  padding: 14px 18px;
+  font-size: 1rem;
+  text-align: left;
+  border: 2px solid #4a7c59;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5f5dc;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.answers button:hover:not(:disabled) {
+  background: rgba(74, 124, 89, 0.5);
+  border-color: #c9e4a0;
+}
+
+.answers button:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.answers button.correct {
+  background: #2d6a2d;
+  border-color: #4ade80;
+}
+
+.answers button.wrong {
+  background: #6a2d2d;
+  border-color: #f87171;
+}
+
+.feedback {
+  margin-top: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.feedback.correct {
+  color: #4ade80;
+}
+
+.feedback.wrong {
+  color: #f87171;
+}
+
+#next-btn {
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Result screen */
+#result-screen {
+  text-align: center;
+}
+
+#score-text {
+  font-size: 1.2rem;
+  margin: 20px 0 24px;
+  line-height: 1.6;
+}
+
+/* How to Play */
+.how-to-list {
+  text-align: left;
+  margin: 0 auto 20px;
+  max-width: 500px;
+  padding-left: 22px;
+  line-height: 1.7;
+}
+
+.how-to-list li {
+  margin-bottom: 10px;
+}
+
+#back-from-how,
+#back-from-scores {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* High Scores */
+.high-scores-list {
+  list-style: none;
+  max-width: 400px;
+  margin: 0 auto 20px;
+  text-align: left;
+}
+
+.high-scores-list li {
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.high-scores-list .score-name {
+  font-weight: bold;
+}
+
+.high-scores-list .score-detail {
+  color: #c9e4a0;
+}
+
+.high-scores-list .empty-msg {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.8;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 24px;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Responsive design - Tablet */
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .site-title {
+    font-size: 1.5rem;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .quiz-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #lifelines {
+    margin-left: 0;
+  }
+}
+
+/* Responsive design - Mobile */
+@media (max-width: 480px) {
+  .site-title {
+    font-size: 1.3rem;
+  }
+
+  .site-tagline {
+    font-size: 0.85rem;
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+
+  .nav-link {
+    text-align: center;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+  }
+
+  .answers button {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}
